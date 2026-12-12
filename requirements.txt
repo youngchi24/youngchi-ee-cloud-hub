@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]>=0.30,<1
+python-multipart
+jinja2
+python-dotenv
+requests
+telethon
+neonize
+qrcode
+pillow
+playwright

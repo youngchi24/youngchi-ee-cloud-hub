@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cloud-hub
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: HUB_DATA_DIR
+        value: /var/data
+      - key: HUB_PASSWORD
+        sync: false
+      - key: API_SECRET
+        generateValue: true
+    disk:
+      name: cloud-hub-data
+      mountPath: /var/data
+      sizeGB: 1

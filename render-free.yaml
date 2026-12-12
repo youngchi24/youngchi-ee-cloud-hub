@@ -1,0 +1,18 @@
+# Demo-only profile. Rename to render.yaml if you deliberately want the free tier.
+# Free Render services cannot attach persistent disks and sleep when idle.
+# SQLite, messaging sessions, cookies and generated state can be lost on restart.
+services:
+  - type: web
+    name: cloud-hub-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: HUB_DATA_DIR
+        value: /tmp/cloud-hub-data
+      - key: HUB_PASSWORD
+        sync: false
+      - key: API_SECRET
+        generateValue: true

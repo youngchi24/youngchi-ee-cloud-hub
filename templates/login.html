@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud Hub Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="login-box">
+        <h2>Cloud Hub Login</h2>
+        {% if error %}<div class="alert alert-error">Wrong password.</div>{% endif %}
+        <form method="post" action="/login">
+            <input type="password" name="pw" placeholder="Enter Hub Password" required autofocus>
+            <button type="submit" style="width:100%;">Unlock Inbox</button>
+        </form>
+    </div>
+</body>
+</html>

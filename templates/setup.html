@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud Hub Setup</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Cloud Hub Setup</h2>
+            <a href="/" class="btn btn-dark">&larr; Back to Inbox</a>
+        </div>
+
+        {% if saved %}
+        <div class="alert">Settings updated successfully!</div>
+        {% endif %}
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <div class="card">
+            <h3>1. WhatsApp (Scan QR Once)</h3>
+            <p>Open WhatsApp &rarr; <strong>Linked Devices</strong> &rarr; Scan below:</p>
+            {% if has_qr %}
+                <img src="/qr.png" class="qr-img">
+            {% else %}
+                <p><em>Waiting for WhatsApp QR code... Refresh in 5 seconds.</em></p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>2. Telegram Login ({{ tg_status }})</h3>
+            <form method="post" action="/save-telegram">
+                <input type="text" name="tg_id" placeholder="API ID (from my.telegram.org)">
+                <input type="text" name="tg_hash" placeholder="API Hash">
+                <input type="text" name="tg_phone" placeholder="Phone Number (e.g. +2348012345678)">
+                <button type="submit">Step A: Request Telegram Code</button>
+            </form>
+            <hr style="margin:15px 0; border:0; border-top:1px solid #eee;">
+            <form method="post" action="/save-telegram">
+                <input type="text" name="tg_code" placeholder="Enter 5-digit Telegram Code">
+                <button type="submit" class="btn-green">Step B: Verify Code</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>3. Facebook & TikTok DMs (Upload Cookie JSON)</h3>
+            <form method="post" action="/upload-cookies" enctype="multipart/form-data">
+                <p><label>Facebook Cookies (.json):</label><br><input type="file" name="fb_file" accept=".json"></p>
+                <p><label>TikTok Cookies (.json):</label><br><input type="file" name="tiktok_file" accept=".json"></p>
+                <button type="submit">Upload Session Cookies</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

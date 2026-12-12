@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Cloud Hub Companion</string>
+    <string name="accessibility_description">Allows Cloud Hub remote-session taps and swipes only while a user-authorized screen-sharing session is active. This service does not display controls or read screen contents.</string>
+</resources>

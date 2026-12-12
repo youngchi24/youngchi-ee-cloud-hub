@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Persistent application state and credentials
+/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.session
+*.session-journal
+whatsapp_qr.png
+tg_code.txt
+tg_waiting_code.flag
+fb_cookies.json
+tiktok_cookies.json
+*_cookies.json
+
+# Python/build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+android-companion/.gradle/
+android-companion/local.properties
+android-companion/**/build/
+android-companion/*.jks
+android-companion/*.keystore

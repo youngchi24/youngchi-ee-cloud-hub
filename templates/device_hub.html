@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Hub · Device Center</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/device_hub.js" defer></script>
+</head>
+<body class="hub-page">
+  <main class="wide-container">
+    <header class="hub-topbar">
+      <div>
+        <p class="eyebrow">CLOUD HUB / DEVICE CENTER</p>
+        <h1>Connected devices</h1>
+        <p class="muted">Manage Android phones and their physical SIM messaging from one secure dashboard.</p>
+      </div>
+      <nav class="top-actions">
+        <a class="btn btn-dark" href="/">Unified inbox</a>
+        <a class="btn" href="/setup">Account setup</a>
+        <form method="post" action="/logout"><button class="btn btn-dark" type="submit">Log out</button></form>
+      </nav>
+    </header>
+
+    <section class="notice-card">
+      <strong>Privacy and permissions</strong>
+      <p>Phones connect only after you pair them and approve permissions on the phone. SMS and call-log access are sensitive. The companion has no floating Assistive Touch button or overlay. Screen mirroring starts only when the phone user explicitly approves a capture session.</p>
+    </section>
+
+    <section class="panel-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">ENROLLMENT</p><h2>Connect an Android phone</h2></div><span class="step-pill">15-minute code</span></div>
+        <p class="muted">Generate a one-time code, open the Cloud Hub Android companion on the phone, enter the server URL and code, then approve the requested Android permissions.</p>
+        <button id="new-pairing" class="primary-btn" type="button">Generate pairing code</button>
+        <div id="pairing-result" class="pairing-result" hidden>
+          <span class="muted">Enter this code in the Android companion</span>
+          <strong id="pairing-code" class="pairing-code"></strong>
+          <span id="pairing-expiry" class="muted"></span>
+          <button id="copy-pairing" class="btn" type="button">Copy code</button>
+        </div>
+        <p id="pairing-error" class="error-text" role="status"></p>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">DEVICE STATUS</p><h2>Phone fleet</h2></div><button id="refresh-devices" class="btn" type="button">Refresh</button></div>
+        <div class="stat-row"><strong id="device-total">0</strong><span class="muted">paired devices</span><strong id="device-online">0</strong><span class="muted">online now</span></div>
+        <div id="device-list" class="device-list"><p class="muted">No phones paired yet.</p></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">PHYSICAL SIM GATEWAY</p><h2>Send an SMS</h2></div><span class="step-pill">Queued to phone</span></div>
+      <form id="sms-form" class="sms-form">
+        <label>Android phone<select id="sms-device" required><option value="">Select a connected phone</option></select></label>
+        <label>SIM card<select id="sms-sim"><option value="">Default SMS SIM</option></select></label>
+        <label>Recipient number<input id="sms-recipient" type="tel" autocomplete="tel" placeholder="+2348012345678" required></label>
+        <label class="full-field">Message<textarea id="sms-body" maxlength="5000" rows="3" placeholder="Write your message" required></textarea></label>
+        <div class="form-actions"><span class="muted">The phone must be online, have mobile service and have SMS permission.</span><button class="primary-btn" type="submit">Queue SMS</button></div>
+      </form>
+      <p id="sms-result" class="muted" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">INBOX</p><h2>SMS messages</h2></div><button class="btn" id="refresh-sms" type="button">Refresh messages</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Direction</th><th>Number</th><th>Message</th><th>Device / SIM</th><th>Time</th><th>Status</th></tr></thead><tbody id="sms-rows"><tr><td colspan="6" class="muted">No synchronized SMS messages yet.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">CALL LOG</p><h2>Phone call history</h2></div><button class="btn" id="refresh-calls" type="button">Refresh calls</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Number</th><th>Contact</th><th>Device</th><th>Date</th><th>Duration</th></tr></thead><tbody id="call-rows"><tr><td colspan="6" class="muted">No call records synchronized yet.</td></tr></tbody></table></div>
+      <p class="fine-print">Call history sync requires explicit Android permission and may be restricted for apps distributed through Google Play. Cloud Hub does not record call audio.</p>
+    </section>
+
+    <section class="panel mirror-panel">
+      <div class="panel-heading"><div><p class="eyebrow">REMOTE SCREEN</p><h2>Screen mirroring</h2></div><span class="step-pill">User-approved session</span></div>
+      <p class="muted">Start screen sharing from the Android companion. Android requires fresh capture approval for each new screen-capture session. The phone can stop sharing at any time.</p>
+      <div class="mirror-toolbar">
+        <label>Phone<select id="mirror-device"><option value="">Select a connected phone</option></select></label>
+        <button id="connect-screen" class="primary-btn" type="button">Connect viewer</button>
+        <label class="control-toggle"><input id="remote-control-enabled" type="checkbox"> Enable remote taps (requires the optional user-enabled Cloud Hub Accessibility Service)</label>
+      </div>
+      <div class="screen-stage">
+        <div id="screen-placeholder" class="screen-placeholder">No active screen stream. Start screen sharing on the selected phone.</div>
+        <img id="phone-screen" alt="Live screen from the selected Android phone" hidden draggable="false">
+      </div>
+      <p id="screen-status" class="muted" role="status">Viewer disconnected.</p>
+      <p class="fine-print">No Assistive Touch-style floating overlay is installed. Remote taps are disabled by default and require the phone owner to enable the companion's accessibility service. Protected screens may appear black or refuse capture.</p>
+    </section>
+    <footer class="hub-footer">Cloud Hub · Use only with phones and accounts you own or are authorized to administer.</footer>
+  </main>
+</body>
+</html>

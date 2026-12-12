@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unified Cloud Inbox</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Unified Cloud Hub</h2>
+            <div>
+                <a href="/control" class="btn">Devices &amp; SMS</a>
+                <a href="/setup" class="btn">Setup / QR</a>
+                <a href="/" class="btn btn-dark">Refresh</a>
+                <form method="post" action="/logout" style="display:inline;"><button type="submit" class="btn-dark">Log out</button></form>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for msg in messages %}
+            <div class="card">
+                <div>
+                    <span class="badge">{{ msg.platform }}</span>
+                    <strong>{{ msg.sender }}</strong>
+                    <span class="time">({{ msg.created_at }})</span>
+                </div>
+                <div class="msg-body">{{ msg.body }}</div>
+                {% if msg.platform in ["WhatsApp", "Telegram"] and msg.sender != "You (Sent)" %}
+                <form method="post" action="/send-reply" class="reply-row">
+                    <input type="hidden" name="platform" value="{{ msg.platform }}">
+                    <input type="hidden" name="chat_id" value="{{ msg.chat_id }}">
+                    <input type="text" name="reply_text" placeholder="Reply to {{ msg.sender }}..." required>
+                    <button type="submit">Send</button>
+                </form>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p>No messages yet. Click <strong>Setup / QR</strong> above to link your accounts.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
