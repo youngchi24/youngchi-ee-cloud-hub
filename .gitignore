@@ -30,3 +30,10 @@ android-companion/local.properties
 android-companion/**/build/
 android-companion/*.jks
 android-companion/*.keystore
+# Oracle deployment secrets and runtime state
+oracle/.env
+oracle/caddy-data/
+oracle/caddy-config/
+data/
+backups/
+!oracle/.env.example

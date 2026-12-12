@@ -129,3 +129,7 @@ Device tokens are bearer credentials. Revoke lost phones from the Device Center 
 ### Optional Android status overlay
 
 The companion includes a passive, non-interactive status banner using Android `SYSTEM_ALERT_WINDOW`. The user must manually grant **Display over other apps** in Android Settings and then choose **Show passive Cloud Hub status overlay** in the companion. The banner contains text only: it has no Assistive Touch buttons, does not intercept taps, and can be hidden from the companion app.
+
+## Oracle Cloud Always Free deployment (ARM64)
+
+For a self-managed Oracle Cloud Ubuntu ARM64 VM deployment with Docker Compose, Caddy-managed HTTPS, persistent application data, secret setup, and backup scripts, see [`oracle/README.md`](oracle/README.md). The ARM64 image compatibility workflow is [`Build Cloud Hub Oracle ARM64 Container`](.github/workflows/oracle-arm64-container.yml).

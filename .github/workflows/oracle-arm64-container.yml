@@ -1,0 +1,38 @@
+name: Build Cloud Hub Oracle ARM64 Container
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Dockerfile'
+      - 'requirements.txt'
+      - 'main.py'
+      - 'device_hub.py'
+      - 'workers/**'
+      - '.github/workflows/oracle-arm64-container.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU for ARM64
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build ARM64 image (no registry push)
+        run: |
+          docker buildx build \
+            --platform linux/arm64 \
+            --tag cloud-hub:oracle-arm64-test \
+            --load \
+            .

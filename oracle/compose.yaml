@@ -1,0 +1,61 @@
+name: cloud-hub
+
+services:
+  cloud-hub:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: cloud-hub:oracle
+    container_name: cloud-hub
+    restart: unless-stopped
+    init: true
+    environment:
+      ENVIRONMENT: production
+      HUB_DATA_DIR: /var/lib/cloud-hub
+      PORT: "7860"
+      HUB_PASSWORD: ${HUB_PASSWORD:?Set HUB_PASSWORD in oracle/.env}
+      API_SECRET: ${API_SECRET:?Set API_SECRET in oracle/.env}
+    volumes:
+      - ../data:/var/lib/cloud-hub
+    expose:
+      - "7860"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/healthz', timeout=4)"
+      interval: 30s
+      timeout: 5s
+      start_period: 120s
+      retries: 3
+    networks:
+      - hub-net
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
+  caddy:
+    image: caddy:2
+    container_name: cloud-hub-caddy
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in oracle/.env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in oracle/.env}
+    depends_on:
+      cloud-hub:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config
+    networks:
+      - hub-net
+
+networks:
+  hub-net:
+    driver: bridge

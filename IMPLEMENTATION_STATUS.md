@@ -31,3 +31,13 @@
 - Android 14+ requires fresh user approval for every new MediaProjection capture session. Reconnecting the browser to an already-active projection can reuse the active session; a stopped session cannot silently restart.
 - Remote taps are optional and require the phone owner to enable the Cloud Hub Accessibility Service. The service does not draw a floating UI or read window content.
 - Device connectivity, SIM availability, SMS carrier delivery, battery-management behavior and screen projection vary by phone, Android version and carrier. Validate on the actual devices before relying on it operationally.
+
+
+## Oracle Cloud deployment preparation (2026-12-12)
+
+- Added ARM64-friendly Dockerfile based on the official Python 3.11 Bookworm image.
+- Added Docker Compose deployment with Caddy reverse proxy and automatic HTTPS.
+- Added Ubuntu 22.04/24.04 Docker Engine installer, secret/hostname configurator, deploy helper and offline backup helper under `oracle/`.
+- Added a GitHub Actions workflow that builds the `linux/arm64` container image using QEMU/Buildx.
+- Verified in this workspace: 24 backend tests pass; Oracle Compose and GitHub Actions YAML parse; shell scripts pass `bash -n`.
+- Not verified here: a live ARM64 Docker image build, Oracle VM provisioning, DNS/TLS issuance, app deployment, or end-to-end Android device pairing. The included ARM64 GitHub workflow is the next validation gate after committing these files.
